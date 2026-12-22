@@ -1,0 +1,201 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --abyss: #040b16;
+  --navy: #081426;
+  --navy-elevated: #0f233d;
+  --electric: #0095ff;
+  --electric-bright: #38bdf8;
+  --electric-deep: #0070cc;
+  --ink: #0a1628;
+  --muted: #4a5b6e;
+  --paper: #f4f7fa;
+  --line: #dce5ee;
+  --white: #ffffff;
+  --container: 1280px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #060f1f;
+  color: #f2f7fc;
+  color-scheme: dark;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
+}
+
+::selection {
+  background: rgba(0, 149, 255, 0.2);
+  color: var(--electric);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--electric);
+  outline-offset: 2px;
+}
+
+.container-shell {
+  width: min(var(--container), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .container-shell {
+    width: min(var(--container), calc(100% - 32px));
+  }
+}
+
+/* Subtle architectural grid background */
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 149, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 149, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-engineering-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(10, 22, 40, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 22, 40, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glassmorphism surfaces */
+.glass-dark {
+  background: rgba(8, 20, 38, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(220, 229, 238, 0.9);
+}
+
+/* Premium dark theme surfaces */
+.surface-page {
+  background:
+    radial-gradient(1100px 500px at 85% -5%, rgba(0, 149, 255, 0.09), transparent 60%),
+    radial-gradient(900px 480px at -10% 30%, rgba(56, 189, 248, 0.05), transparent 55%),
+    linear-gradient(180deg, #0a1830 0%, #081426 40%, #060f1f 100%);
+}
+
+.surface-card {
+  background: linear-gradient(160deg, rgba(15, 35, 61, 0.75), rgba(8, 20, 38, 0.9));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.surface-card-hover:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 24px 60px rgba(0, 149, 255, 0.14),
+    0 8px 24px rgba(2, 8, 20, 0.5);
+  transform: translateY(-4px);
+}
+
+.surface-panel {
+  background: linear-gradient(170deg, rgba(13, 30, 54, 0.85), rgba(7, 16, 32, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.text-body-dark {
+  color: #a9bccf;
+}
+
+.text-heading-dark {
+  color: #f2f7fc;
+}
+
+.text-heading-accent {
+  color: #38bdf8;
+}
+
+.water-texture {
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size:
+    26px 26px,
+    54px 54px;
+  background-position:
+    0 0,
+    13px 13px;
+}
+
+/* Smooth turbine orbit animation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit {
+  animation: slow-spin 42s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: slow-spin-reverse 28s linear infinite;
+}
+
+/* Water-flow section crossfade */
+.flow-image {
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+}
+
+.flow-image-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-orbit-reverse {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
